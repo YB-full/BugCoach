@@ -22,7 +22,7 @@ function addLineNumbers(code){
   return lineNumber.join("\n");
 }
 
-async function analyzeCode(language, code, errorMessage) {
+export async function analyzeCode(language, code, errorMessage) {
   const userMessage = `Language: ${language} 
   Code: ${addLineNumbers(code)} 
   Error message: ${errorMessage || "none"}`;
@@ -31,20 +31,23 @@ async function analyzeCode(language, code, errorMessage) {
     contents:userMessage,
     config:{systemInstruction:SYSTEM_PROMPT , responseMimeType: "application/json"}
     });
-  return response.text;
+  let result;
+  try{
+    result = JSON.parse(response.text);
+  }catch{
+    throw new Error("The AI returned an invalid answer.");
+  }
+  if (!Array.isArray(result.bugs)) {
+    throw new Error("The AI returned an invalid answer.");
+  }
+
+  return result;
 }
 
-//console.log(await askGemini("Say hello "))
-const testCode=`const notes = [12, 15, 9];
-let total = 0;
-for (let i = 0; i <= notes.length; i++) {
-  total += notes[i];
-}
-console.log(total / notes.length);`
 
-console.time("analysis");
-console.log(await analyzeCode("JavaScript", testCode, ""));
-console.timeEnd("analysis");
+
+
+
 
 
 

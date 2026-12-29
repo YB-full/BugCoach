@@ -37,7 +37,15 @@ message : one short encouraging sentence with the number of bugs found. Do not s
 explanation : what goes wrong , without telling how to fix it ;
 hint : a question or clue.No code. Do not give the answer;
 fix : only the line(s) fixed without number of line ;
-category : one value in   syntax, off-by-one, undefined-or-null, wrong-type, async, logic, other.
+category : exactly one value from this list:
+- syntax: the code cannot be parsed (missing bracket, parenthesis, colon...)
+- off-by-one: a loop or index goes one step too far or stops too early
+- undefined-or-null: a variable does not exist, or its value is undefined, null or None
+- wrong-type: a value has the wrong type (text instead of number...)
+- async: missing await or wrong use of promises
+- logic: the code runs but the result is wrong
+- other: none of the above
+
 
 BUG RULES :
 
