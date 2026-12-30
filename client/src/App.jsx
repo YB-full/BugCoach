@@ -3,6 +3,7 @@ import Editor from "@monaco-editor/react";
 import { Moon, Sun } from "lucide-react";
 
 import "./App.css";
+import BugCard from"./BugCard.jsx";
 
 export default function App() {
   const [code, setCode] = useState("");
@@ -88,10 +89,7 @@ export default function App() {
       {error && <p>{error}</p>}
       {result && <p>{result.message}</p>}
       {result && result.bugs.map((bug, index) => (
-      <div key={index}>
-        <h3>Line {bug.line} - {bug.category} </h3>
-        <p>{bug.explanation}</p>
-      </div>
+        <BugCard key={index} bug={bug} />
     ))}
     </div>
   );
