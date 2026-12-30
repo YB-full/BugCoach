@@ -14,8 +14,16 @@ app.post("/api/analyze",async (req,res) => {
     const code =req.body.code ;
     const errorMessage = req.body.errorMessage;
 
-    const result = await analyzeCode(language, code, errorMessage);
-    res.json(result);
+    if (!code || !code.trim()){return res.status(400).json({error:"Please paste some code."})};
+    if (language !== "Python" && language !== "JavaScript"){return res.status(400).json({error:"Please choose JavaScript or Python."})};
+    if (code.length>5000){return res.status(400).json({ error: "Your code is too long (5000 characters max)" })};
+    try{
+        const result = await analyzeCode(language, code, errorMessage);
+        res.json(result);
+    }catch(error){
+        console.log(error);
+        return res.status(503).json({error: "The AI is busy. Please try again in a moment."})
+    }    
 });
 
 
