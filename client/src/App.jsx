@@ -10,7 +10,8 @@ export default function App() {
   const [language, setLanguage] = useState("JavaScript");
   const [errorMessage,setErrorMessage]=useState("");
   const [error, setError] = useState("");
-  const[result,setResult]=useState(null);
+  const [result,setResult]=useState(null);
+  
 
   async function handleAnalyze() {
     setError("");
@@ -86,6 +87,12 @@ export default function App() {
       </button>
       {error && <p>{error}</p>}
       {result && <p>{result.message}</p>}
+      {result && result.bugs.map((bug, index) => (
+      <div key={index}>
+        <h3>Line {bug.line} - {bug.category} </h3>
+        <p>{bug.explanation}</p>
+      </div>
+    ))}
     </div>
   );
 }
