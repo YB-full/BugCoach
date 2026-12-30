@@ -9,15 +9,31 @@ export default function App() {
   const [theme, setTheme] = useState("vs-dark");
   const [language, setLanguage] = useState("JavaScript");
   const [errorMessage,setErrorMessage]=useState("");
+  const [error, setError] = useState("");
+  const[result,setResult]=useState(null);
+
   async function handleAnalyze() {
+    setError("");
+    setResult(null);
+
     const response = await fetch("/api/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ language, code, errorMessage }),
     });
+     
+
     const data = await response.json();
+    if (!response.ok) {
+      setError(data.error);
+    }else{
+      setResult(data);
+    }
     console.log(data);
+
 }
+
+
 
   return (
     <div className={theme === "vs-dark" ? "app dark" : "app light"}>
@@ -68,6 +84,8 @@ export default function App() {
       <button className="primary" onClick={handleAnalyze}>
         Find the bug
       </button>
+      {error && <p>{error}</p>}
+      {result && <p>{result.message}</p>}
     </div>
   );
 }
