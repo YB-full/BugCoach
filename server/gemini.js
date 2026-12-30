@@ -2,7 +2,7 @@ import { GoogleGenAI } from "@google/genai";
 import { SYSTEM_PROMPT } from "./prompt.js";
 
 
-const MODEL="gemini-3.1-flash-lite";
+const MODEL="gemini-3.5-flash-lite";
 
 
 const geminiKey=process.env.GEMINI_API_KEY;

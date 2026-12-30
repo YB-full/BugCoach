@@ -53,6 +53,8 @@
 | 4 | v3 | Python | 5 | logic | gemini-3.5-flash-lite | 5 | 0 | yes | 0.972 s |
 | 5 | v3 | Python | 4 | logic | gemini-3.5-flash-lite | 4 | 0 | yes | 0.947 s |
 | 6 | v3 | JavaScript | 2 | logic | gemini-3.5-flash-lite | 2 (explanation partly wrong) | 0 | yes | 1.279 s |
+| 7 | v3 | Python | 3, 7 | off-by-one, wrong-type | gemini-3.1-flash-lite | 3, 7 | 0 | yes | 1.280 s |
+| 8 | v3 | Python | no bug | none | gemini-3.1-flash-lite | none | 0 | - | 1.270 s |
 
 
 ## 5. Ideas
@@ -68,3 +70,13 @@
 | Valid Python code | 200 + JSON | OK |
 | Valid JavaScript code | 200 + JSON | OK |
 | Wrong model name (AI error) | 503 + message | OK |
+
+## 7. Model comparison (8 training samples, prompt v3, 1 run each)
+
+| Model | Answers received | Correct | Invented bugs | Median time | Longest time |
+|---|---|---|---|---|---|
+| gemini-3.5-flash-lite | 8/8 | 8/8 | 0 | 1.3 s | 2.2 s |
+| gemini-3.8-flash | 6/8 (one 503, one 429) | 6/6 | 0 | 6.3 s | 85.6 s |
+
+**Decision:** gemini-3.5-flash-lite. Same accuracy on these samples, faster and more reliable.
+Note: gemini-3.8-flash is limited to 5 requests per minute on the free tier.
