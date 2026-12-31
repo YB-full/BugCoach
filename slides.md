@@ -19,3 +19,31 @@
 
 **What I learned**
 - One test is not enough: the AI does not always give the same answer.
+
+## Day 2 – Dec 30
+
+**What I did**
+- Built the Express server with a `POST /api/analyze` route.
+- Added input checks (empty code, wrong language, code too long) and a clear message when the AI fails.
+- Wrote 8 training samples and a script that tests them all.
+- Compared two Gemini models on these samples.
+- Built the React interface: code editor, language menu, error field, dark/light mode.
+- Connected the interface to the server and showed each bug with "Show hint" and "Show fix" buttons.
+
+**Results (8 training samples, 1 run per model)**
+- Gemini 3.5 Flash-Lite: 8/8 correct, no invented bugs, median time 1.3 s.
+- Gemini 3.8 Flash: 6 answers out of 8, all correct, median time 6.3 s, longest time 85.6 s.
+
+**Problems and solutions**
+- Gemini 3.8 Flash was slow and limited to 5 requests per minute on the free tier. I kept Flash-Lite.
+- My language check refused every language, because I used `||` instead of `&&`. I turned this bug into a training sample.
+- I read `data` before creating it, so the error never appeared on the page. I moved the line up.
+- The AI was sometimes busy (error 503). The user now sees a message instead of a crash.
+
+**Best moment for the demo**
+- One sample has 2 bugs, but only one crashes the code. The AI found both.
+
+**What I learned**
+- React: a state keeps a value, and the page updates when it changes.
+- With one component per bug, each card opens its own hint and fix.
+- The AI can find the right bug but explain it badly (sample 6).
