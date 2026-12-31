@@ -155,3 +155,7 @@ h1 {
   display: flex;
   gap: 12px;
 }
+
+.bug-line{
+  background: rgba(239, 68, 68, 0.25);;
+}

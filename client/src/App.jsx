@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useRef } from "react";
 import Editor from "@monaco-editor/react";
 import { Moon, Sun } from "lucide-react";
 
@@ -12,6 +13,7 @@ export default function App() {
   const [errorMessage,setErrorMessage]=useState("");
   const [error, setError] = useState("");
   const [result,setResult]=useState(null);
+  const highlighter = useRef(null);
   
 
   async function handleAnalyze() {
@@ -30,9 +32,19 @@ export default function App() {
       setError(data.error);
     }else{
       setResult(data);
+      highlighter.current.set(data.bugs.map(
+        (bug) => ({ 
+          range: { startLineNumber: bug.line, startColumn: 1, endLineNumber: bug.line, endColumn: 1 },
+          options: { isWholeLine: true, className: "bug-line" },
+        })
+      ))
     }
     console.log(data);
 
+}
+
+function handleMount(editor){
+  highlighter.current =editor.createDecorationsCollection([])
 }
 
 
@@ -75,6 +87,7 @@ export default function App() {
         }}
         value={code}
         onChange={(newCode) => setCode(newCode)}
+        onMount={handleMount}
       />
       <textarea 
       name="errorMessage"
@@ -94,3 +107,4 @@ export default function App() {
     </div>
   );
 }
+
