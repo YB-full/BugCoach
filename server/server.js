@@ -1,5 +1,6 @@
 import express from "express";
 import { analyzeCode } from "./gemini.js";
+import { saveBug } from "./db.js";
 
 const app  = express();
 app.use(express.json());
@@ -19,6 +20,14 @@ app.post("/api/analyze",async (req,res) => {
     if (code.length>5000){return res.status(400).json({ error: "Your code is too long (5000 characters max)" })};
     try{
         const result = await analyzeCode(language, code, errorMessage);
+        try{
+            for(const bug of result.bugs){
+                await saveBug(language,code,bug);
+            }
+        }catch(error){
+            console.error("Database error:", error.message);
+        }
+        
         res.json(result);
     }catch(error){
         console.log(error);
