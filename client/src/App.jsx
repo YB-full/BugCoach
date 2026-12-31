@@ -14,33 +14,39 @@ export default function App() {
   const [error, setError] = useState("");
   const [result,setResult]=useState(null);
   const highlighter = useRef(null);
+  const [loading, setLoading] =useState(false);
   
 
   async function handleAnalyze() {
+    setLoading(true);
     setError("");
     setResult(null);
+    highlighter.current.clear();
+    try{
+      const response = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ language, code, errorMessage }),
+        });
+        
 
-    const response = await fetch("/api/analyze", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ language, code, errorMessage }),
-    });
-     
-
-    const data = await response.json();
-    if (!response.ok) {
-      setError(data.error);
-    }else{
-      setResult(data);
-      highlighter.current.set(data.bugs.map(
-        (bug) => ({ 
-          range: { startLineNumber: bug.line, startColumn: 1, endLineNumber: bug.line, endColumn: 1 },
-          options: { isWholeLine: true, className: "bug-line" },
-        })
-      ))
+        const data = await response.json();
+        if (!response.ok) {
+          setError(data.error);
+        }else{
+          setResult(data);
+          highlighter.current.set(data.bugs.map(
+            (bug) => ({ 
+              range: { startLineNumber: bug.line, startColumn: 1, endLineNumber: bug.line, endColumn: 1 },
+              options: { isWholeLine: true, className: "bug-line" },
+            })
+          ))
+        }
+    }catch{
+      setError("Cannot reach the server. Please try again.");
+    }finally{
+    setLoading(false);
     }
-    console.log(data);
-
 }
 
 function handleMount(editor){
@@ -96,8 +102,8 @@ function handleMount(editor){
       placeholder="Error message (optional)"
       rows={2}
       /> 
-      <button className="primary" onClick={handleAnalyze}>
-        Find the bug
+      <button className="primary" onClick={handleAnalyze} disabled={loading}>
+        { loading == true ? "Analysing..." : "Find the bug" }
       </button>
       {error && <p>{error}</p>}
       {result && <p>{result.message}</p>}
