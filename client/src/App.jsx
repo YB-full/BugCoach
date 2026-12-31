@@ -4,7 +4,8 @@ import Editor from "@monaco-editor/react";
 import { Moon, Sun } from "lucide-react";
 
 import "./App.css";
-import BugCard from"./BugCard.jsx";
+import BugCard from "./BugCard.jsx";
+import History from "./History.jsx";
 
 export default function App() {
   const [code, setCode] = useState("");
@@ -110,6 +111,7 @@ function handleMount(editor){
       {result && result.bugs.map((bug, index) => (
         <BugCard key={index} bug={bug} />
     ))}
+     <History />
     </div>
   );
 }
