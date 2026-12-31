@@ -10,3 +10,10 @@ export async function saveBug(language,code,bug){
   [language, code,bug.line,bug.category,bug.explanation,bug.hint,bug.fix]
 );
 }
+
+export async function getBugs(){
+  const result =  await pool.query(
+    "SELECT * FROM bugs ORDER BY created_at DESC LIMIT 50"
+  );
+  return result.rows;
+}

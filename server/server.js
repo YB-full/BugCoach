@@ -1,6 +1,6 @@
 import express from "express";
 import { analyzeCode } from "./gemini.js";
-import { saveBug } from "./db.js";
+import { saveBug,getBugs } from "./db.js";
 
 const app  = express();
 app.use(express.json());
@@ -8,6 +8,16 @@ const PORT= 3000 ;
 
 app.get("/",(req, res) => { 
     res.send("BugCoach server is running")
+});
+
+app.get("/api/bugs",async (req, res) => { 
+    try {
+    const result=await getBugs();
+    res.json(result);
+  } catch (error) {
+        console.log(error.message)
+        res.status(500).json({error:"Cannot load the history."})
+  }
 });
 
 app.post("/api/analyze",async (req,res) => {
